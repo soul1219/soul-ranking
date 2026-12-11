@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>소울 온라인 랭킹</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-inner">
+      <div class="logo">소울 온라인 <span>랭킹</span></div>
+      <nav class="nav" role="tablist">
+        <button class="nav-btn active" data-tab="level" role="tab">레벨</button>
+        <button class="nav-btn" data-tab="cp" role="tab">전투력</button>
+        <button class="nav-btn" data-tab="arcadia" role="tab">아르카디아</button>
+        <button class="nav-btn" data-tab="maze" role="tab">아스테리아 미궁</button>
+      </nav>
+      <div class="updated" id="updatedAt">-</div>
+    </div>
+  </header>
+
+  <main class="wrap main">
+    <!-- Filter / Search Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <h1 class="page-title" id="tableTitle">레벨 랭킹</h1>
+        <span class="meta-count" id="tableCount"></span>
+      </div>
+
+      <div class="toolbar-right">
+        <select id="jobSelect" class="select" aria-label="직업 필터">
+          <option value="ALL">전체 직업</option>
+        </select>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="닉네임, 길드 검색" autocomplete="off" />
+          <button class="clear-btn hidden" id="clearSearch" type="button" aria-label="지우기">×</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Maze First-3 Compact Bar (Maze tab only) -->
+    <div class="maze-top3 hidden" id="genesisBanner">
+      <span class="maze-top3-label">10단계 최초 돌파 3인</span>
+      <div class="maze-top3-list" id="genesisSlots"></div>
+    </div>
+
+    <!-- TOP 3 Podium -->
+    <section class="podium hidden" id="podium"></section>
+
+    <!-- Main Ranking Table -->
+    <div class="board">
+      <div class="table-wrap">
+        <table class="rank-table">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div class="empty hidden" id="emptyState">표시할 기록이 없습니다.</div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination"></div>
+  </main>
+
+  <footer class="wrap footer">
+    <span>소울 온라인</span>
+    <span id="footerStats"></span>
+  </footer>
+
+  <script src="data/ranking.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
